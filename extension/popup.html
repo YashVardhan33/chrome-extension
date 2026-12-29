@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Macro Recorder &amp; Player</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>🎞️ Macro Recorder</h1>
+    <div id="statusPill" class="pill idle">Idle</div>
+  </header>
+
+  <!-- ==================== RECORD SECTION ==================== -->
+  <section class="card">
+    <div class="row">
+      <input id="macroName" type="text" placeholder="Macro name (e.g. Login to site X)" />
+    </div>
+    <div class="row buttons">
+      <button id="btnStart" class="primary rec">⏺ Start Recording</button>
+      <button id="btnStop" class="danger hidden">⏹ Stop</button>
+    </div>
+    <p class="hint">Tip: while recording, the extension icon shows <b>●REC</b>.
+       Pause typing for ~1s and each field is captured as one step.</p>
+  </section>
+
+  <!-- ==================== LIBRARY SECTION ==================== -->
+  <section class="card grow">
+    <div class="row sectionHead">
+      <h2>My Macros</h2>
+      <div>
+        <button id="btnImport" class="small">⬆ Import</button>
+        <button id="btnExportAll" class="small">⬇ Export All</button>
+        <input id="fileImport" type="file" accept="application/json" class="hidden" />
+      </div>
+    </div>
+    <div id="macroList" class="list"></div>
+    <div id="emptyMsg" class="hint center hidden">No macros yet — record one above!</div>
+  </section>
+
+  <!-- ==================== RUN DIALOG (variables) ==================== -->
+  <dialog id="runDialog">
+    <h3 id="runDialogTitle">Run macro</h3>
+    <p class="hint">Fill in the inputs for this run (like Excel macro parameters).
+       Steps containing <code>{{name}}</code> will use these values.</p>
+    <div id="varInputs"></div>
+    <div class="row buttons end">
+      <button id="btnRunCancel" class="ghost">Cancel</button>
+      <button id="btnRunOk" class="primary">▶ Run</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== EDITOR DIALOG ==================== -->
+  <dialog id="editDialog">
+    <h3>Edit macro steps</h3>
+    <p class="hint">Click a value to edit it. Wrap any part in <code>{{variableName}}</code>
+       to turn it into an input prompt at run time.</p>
+    <div id="stepList" class="list scroll"></div>
+    <div class="row buttons end">
+      <button id="btnEditCancel" class="ghost">Cancel</button>
+      <button id="btnEditSave" class="primary">💾 Save</button>
+    </div>
+  </dialog>
+
+  <script src="popup.js"></script>
+</body>
+</html>
