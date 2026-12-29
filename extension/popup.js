@@ -72,7 +72,7 @@ function extractVariables(macro) {
     for (const field of ['value', 'url', 'label']) {
       const v = step[field];
       if (typeof v !== 'string') continue;
-      for (const m of v.matchAll(/\{\{\s*([\w.-]+)\s*\}\}/g)) {
+      for (const m of v.matchAll(/\{\{\s*([$\w.-]+)\s*\}\}/g)) {
         if (m[1].startsWith('$')) continue; // built-in pseudo-variable, no input needed
         if (!found.has(m[1])) found.set(m[1], '');
       }

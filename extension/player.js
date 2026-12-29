@@ -28,7 +28,7 @@ window.MR_PLAY_STEPS = async function (steps, variables, options) {
    * ----------------------------------------------------------------*/
   function subst(text) {
     if (typeof text !== 'string') return text;
-    return text.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, key) => {
+    return text.replace(/\{\{\s*([$\w.-]+)\s*\}\}/g, (_, key) => {
       // Built-in pseudo-variables: {{$timestamp}}, {{$date}}, {{$random}}
       if (key.startsWith('$')) {
         if (key === '$timestamp') return String(Date.now());
